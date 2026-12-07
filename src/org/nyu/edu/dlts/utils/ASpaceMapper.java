@@ -1240,6 +1240,10 @@ public class ASpaceMapper {
             json.put("title", "Digital Object " + record.get("ID"));
         }
 
+        // set whether to publish (both for digital object and the URL-based file version, if present)
+        publishRecord = convertToBoolean(record.getInt("Browsable"));
+        json.put("publish", publishRecord);
+
         /* add the fields required digital_object.rb */
 
         JSONArray fileVersionsJA = new JSONArray();
@@ -1257,9 +1261,7 @@ public class ASpaceMapper {
         // set the digital object type
         json.put("digital_object_type", "mixed_materials");
 
-        // set weather to publish
-        publishRecord = convertToBoolean(record.getInt("Browsable"));
-        json.put("publish", publishRecord);
+
 
         // add the notes
         addDigitalObjectNotes(record, json);
