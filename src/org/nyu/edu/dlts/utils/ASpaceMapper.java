@@ -2024,6 +2024,7 @@ public class ASpaceMapper {
         // Main json object
         JSONObject json = new JSONObject();
 
+        publishRecord = convertToBoolean(record.getInt("Enabled"));
         json.put("publish", publishRecord);
 
         addExternalId(record, json, "Collection_Content");
